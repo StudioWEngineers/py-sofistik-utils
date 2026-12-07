@@ -136,8 +136,7 @@ class SOFiSTiKCDBReaderBeamStressTestSuite(TestCase):
         data = DataFrame(
             _DATA,
             columns=_COLUMNS
-        ).set_index(["ID", "LOAD_CASE", "POS_REL", "POINT"], drop=False)
-        data.sort_index(inplace=True)
+        ).set_index(["ID", "LOAD_CASE", "POS_REL", "POINT"], drop=False).sort_index()
 
         # NOTE:
         # Float values loaded from the CDB contain inherent numerical noise.

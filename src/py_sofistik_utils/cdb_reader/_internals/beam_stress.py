@@ -219,10 +219,9 @@ class BeamStress:
 
         # merge data
         if self._data.empty:
-            self._data = df
+            self._data = df.sort_index()
         else:
-            self._data = concat([self._data, df])
-        self._data.sort_index(inplace=True)
+            self._data = concat([self._data, df]).sort_index()
         self._loaded_lc.update(load_cases)
 
     def _load(self, load_case: int) -> list[dict[str, float | int | str]]:
