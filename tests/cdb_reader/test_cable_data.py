@@ -37,13 +37,13 @@ class SOFiSTiKCDBReaderCableDataTestSuite(TestCase):
         data = DataFrame(
             {
                 "GROUP": [50, 50],
-                "ELEM_ID": [502, 505],
+                "ID": [502, 505],
                 "N1": [1, 1],
                 "N2": [2, 5],
                 "L0": [1.7320507764816284, 1.0],
                 "PROPERTY": [3, 3]
             }
-        ).set_index("ELEM_ID", drop=False)
+        ).set_index("ID", drop=False)
 
         # NOTE:
         # Float values loaded from the CDB contain inherent numerical noise.

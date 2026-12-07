@@ -37,14 +37,14 @@ class SOFiSTiKCDBReaderTrussDataTestSuite(TestCase):
         data = DataFrame(
             {
                 "GROUP": [10, 20],
-                "ELEM_ID": [1001, 2002],
+                "ID": [1001, 2002],
                 "N1": [1, 2],
                 "N2": [2, 3],
                 "L0": [5.024937629699707, 5.024937629699707],
                 "PROPERTY": [2, 1],
                 "GAP": [0.0, 0.0],
             }
-        ).set_index("ELEM_ID", drop=False)
+        ).set_index("ID", drop=False)
 
         # NOTE:
         # Float values loaded from the CDB contain inherent numerical noise.

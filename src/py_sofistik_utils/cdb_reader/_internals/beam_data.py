@@ -22,7 +22,7 @@ class BeamData:
         following columns:
 
         * ``GROUP``: group number
-        * ``ELEM_ID``: beam number
+        * ``ID``: beam number
         * ``N1``: start node
         * ``N2``: end node
         * ``LENGTH``: length [m]
@@ -40,7 +40,7 @@ class BeamData:
         * ``RELEASES_END_1``: end releases at start
         * ``RELEASES_END_2``: end releases at end
 
-        The ``DataFrame`` uses a MultiIndex with level ``ELEM_ID`` to enable
+        The ``DataFrame`` uses a MultiIndex with level ``ID`` to enable
         fast lookups via the `get` method. The index column is not dropped from
         the ``DataFrame``.
 
@@ -65,7 +65,7 @@ class BeamData:
         self._data = DataFrame(
             columns=[
                 "GROUP",
-                "ELEM_ID",
+                "ID",
                 "N1",
                 "N2",
                 "LENGTH",
@@ -240,7 +240,7 @@ class BeamData:
                 conv_data.append(
                     {
                         "GROUP":          item[0],
-                        "ELEM_ID":        item[1],
+                        "ID":             item[1],
                         "N1":             item[2],
                         "N2":             item[3],
                         "LENGTH":         item[4],
@@ -264,8 +264,8 @@ class BeamData:
             group_data = Groups(self._dll)
             group_data.load()
 
-            df = DataFrame(conv_data).sort_values("ELEM_ID", kind="mergesort")
-            elem_ids = df["ELEM_ID"]
+            df = DataFrame(conv_data).sort_values("ID", kind="mergesort")
+            elem_ids = df["ID"]
 
             for grp, grp_range in group_data.iterator("BEAM"):
                 if grp_range.stop == 0:
@@ -275,4 +275,4 @@ class BeamData:
                 df.loc[df.index[left:right], "GROUP"] = grp
 
             # set indices for fast lookup and override existing data, if any
-            self._data = df.set_index(["ELEM_ID"], drop=False)
+            self._data = df.set_index(["ID"], drop=False)

@@ -37,7 +37,7 @@ class TrussLoad:
             columns=[
                 "LOAD_CASE",
                 "GROUP",
-                "ELEM_ID",
+                "ID",
                 "TYPE",
                 "PA",
                 "PE"
@@ -177,8 +177,8 @@ class TrussLoad:
         group_data = Groups(self._dll)
         group_data.load()
 
-        temp_df = DataFrame(temp_list).sort_values("ELEM_ID", kind="mergesort")
-        elem_ids = temp_df["ELEM_ID"]
+        temp_df = DataFrame(temp_list).sort_values("ID", kind="mergesort")
+        elem_ids = temp_df["ID"]
 
         for grp, grp_range in group_data.iterator("TRUSS"):
             if grp_range.stop == 0:
@@ -190,7 +190,7 @@ class TrussLoad:
 
         # set indices for fast lookup
         temp_df = temp_df.set_index(
-            ["ELEM_ID", "LOAD_CASE", "TYPE"],
+            ["ID", "LOAD_CASE", "TYPE"],
             drop=False
         )
 
@@ -241,12 +241,12 @@ class TrussLoad:
 
             data.append(
                 {
-                    "LOAD_CASE":    load_case,
-                    "GROUP":        0,
-                    "ELEM_ID":      trus.m_nr,
-                    "TYPE":         type_,
-                    "PA":           trus.m_pa,
-                    "PE":           trus.m_pe,
+                    "LOAD_CASE": load_case,
+                    "GROUP":     0,
+                    "ID":        trus.m_nr,
+                    "TYPE":      type_,
+                    "PA":        trus.m_pa,
+                    "PE":        trus.m_pe,
                 }
             )
 

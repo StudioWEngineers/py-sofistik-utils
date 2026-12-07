@@ -37,7 +37,7 @@ class SOFiSTiKCDBReaderQuadDataTestSuite(TestCase):
         data = DataFrame(
             {
                 "GROUP": [5, 6, 6, 8, 8],
-                "ELEM_ID": [51, 63, 65, 83, 85],
+                "ID": [51, 63, 65, 83, 85],
                 "N1": [1, 1, 1, 1, 1],
                 "N2": [2, 2, 2, 2, 2],
                 "N3": [3, 3, 3, 3, 3],
@@ -45,7 +45,7 @@ class SOFiSTiKCDBReaderQuadDataTestSuite(TestCase):
                 "MNO": [1, 1, 1, 1, 1],
                 "NRA": [0, 1, 1, 2, 2],
             }
-        ).set_index("ELEM_ID", drop=False)
+        ).set_index("ID", drop=False)
 
         # NOTE:
         # Float values loaded from the CDB contain inherent numerical noise.

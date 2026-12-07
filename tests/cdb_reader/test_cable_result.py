@@ -18,7 +18,7 @@ VERSION = environ.get("SOFISTIK_VERSION")
 _COLUMNS = [
     "LOAD_CASE",
     "GROUP",
-    "ELEM_ID",
+    "ID",
     "AXIAL_FORCE",
     "AVG_AXIAL_FORCE",
     "AXIAL_DISPLACEMENT",
@@ -60,7 +60,7 @@ class SOFiSTiKCDBReaderCableResultTestSuite(TestCase):
         data = DataFrame(
             _DATA,
             columns=_COLUMNS
-        ).set_index(["ELEM_ID", "LOAD_CASE"], drop=False)
+        ).set_index(["ID", "LOAD_CASE"], drop=False)
 
         # NOTE:
         # Float values loaded from the CDB contain inherent numerical noise.

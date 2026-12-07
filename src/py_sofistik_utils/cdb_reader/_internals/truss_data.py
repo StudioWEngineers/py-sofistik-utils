@@ -21,14 +21,14 @@ class TrussData:
         following columns:
 
         * ``GROUP`` element group
-        * ``ELEM_ID`` element number
+        * ``ID`` element number
         * ``N1`` id of the first node
         * ``N2``: id of the second node
         * ``L0``: initial length
         * ``PROPERTY``: property number (cross-section)
         * ``GAP``: slip of the element
 
-        The ``DataFrame`` uses a MultiIndex with level ``ELEM_ID`` to enable
+        The ``DataFrame`` uses a MultiIndex with level ``ID`` to enable
         fast lookups via the `get` method. The index column is not dropped from
         the ``DataFrame``.
 
@@ -52,7 +52,7 @@ class TrussData:
         self._data = DataFrame(
             columns=[
                 "GROUP",
-                "ELEM_ID",
+                "ID",
                 "N1",
                 "N2",
                 "L0",
@@ -155,7 +155,7 @@ class TrussData:
                 data.append(
                     {
                         "GROUP":    0,
-                        "ELEM_ID":  truss.m_nr,
+                        "ID":       truss.m_nr,
                         "N1":       truss.m_node[0],
                         "N2":       truss.m_node[1],
                         "L0":       truss.m_dl,
@@ -168,8 +168,8 @@ class TrussData:
             group_data = Groups(self._dll)
             group_data.load()
 
-            temp_df = DataFrame(data).sort_values("ELEM_ID", kind="mergesort")
-            elem_ids = temp_df["ELEM_ID"]
+            temp_df = DataFrame(data).sort_values("ID", kind="mergesort")
+            elem_ids = temp_df["ID"]
 
             for grp, grp_range in group_data.iterator("TRUSS"):
                 if grp_range.stop == 0:
@@ -180,4 +180,4 @@ class TrussData:
                 temp_df.loc[temp_df.index[left:right], "GROUP"] = grp
 
             # set indices for fast lookup and merge data
-            self._data = temp_df.set_index(["ELEM_ID"], drop=False)
+            self._data = temp_df.set_index(["ID"], drop=False)

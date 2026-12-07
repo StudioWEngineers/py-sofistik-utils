@@ -15,7 +15,7 @@ DLL_PATH = environ.get("SOFISTIK_DLL_PATH")
 VERSION = environ.get("SOFISTIK_VERSION")
 
 
-_COLUMNS = ["LOAD_CASE", "GROUP", "ELEM_ID", "TYPE", "PA", "PE"]
+_COLUMNS = ["LOAD_CASE", "GROUP", "ID", "TYPE", "PA", "PE"]
 
 _DATA = [
         (1,  500, 5001, "PG",  +1.0,   -1.0),
@@ -67,7 +67,7 @@ class SOFiSTiKCDBReaderTrussLoadTestSuite(TestCase):
         data = DataFrame(
             _DATA,
             columns=_COLUMNS
-        ).set_index(["ELEM_ID", "LOAD_CASE", "TYPE"], drop=False)
+        ).set_index(["ID", "LOAD_CASE", "TYPE"], drop=False)
 
         # NOTE:
         # Float values loaded from the CDB contain inherent numerical noise

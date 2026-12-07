@@ -24,7 +24,7 @@ class BeamResult:
 
     * ```LOAD_CASE```: the load case number
     * ``GROUP``: the beam group number
-    * ``ELEM_ID``: the beam number
+    * ``ID``: the beam number
     * ``POS``: position of the output station along the beam [m]
     * ``POS_REL``: relative position of the output station along the beam
       (0 to 1)
@@ -37,7 +37,7 @@ class BeamResult:
     * ``MB``: warping moment [kNm]
     * ``MT2``: second torsional moment [kNm]
 
-    The ``DataFrame`` uses a MultiIndex with levels ``ELEM_ID``, ``LOAD_CASE``
+    The ``DataFrame`` uses a MultiIndex with levels ``ID``, ``LOAD_CASE``
     and ``STATION`` (in this specific order) to enable fast lookups via the
     `get` method. The index columns are not dropped from the ``DataFrame``.
 
@@ -66,7 +66,7 @@ class BeamResult:
             columns=[
                 "LOAD_CASE",
                 "GROUP",
-                "ELEM_ID",
+                "ID",
                 "POS",
                 "POS_REL",
                 "N",
@@ -196,8 +196,8 @@ class BeamResult:
         group_data = Groups(self._dll)
         group_data.load()
 
-        df = DataFrame(data).sort_values("ELEM_ID", kind="mergesort")
-        elem_ids = df["ELEM_ID"]
+        df = DataFrame(data).sort_values("ID", kind="mergesort")
+        elem_ids = df["ID"]
 
         for grp, grp_range in group_data.iterator("BEAM"):
             if grp_range.stop == 0:
@@ -210,13 +210,13 @@ class BeamResult:
         beam_data = BeamData(self._dll)
         beam_data.load()
         elem_to_factor = {
-            _: beam_data.get(_, "LENGTH") for _ in df["ELEM_ID"].unique()
+            _: beam_data.get(_, "LENGTH") for _ in df["ID"].unique()
         }
-        factors = df["ELEM_ID"].map(elem_to_factor).fillna(1.0).astype(float)
+        factors = df["ID"].map(elem_to_factor).fillna(1.0).astype(float)
         df["POS_REL"] = (df["POS_REL"] / factors).round(2)
 
         # set indices for fast lookup
-        df = df.set_index(["ELEM_ID", "LOAD_CASE", "POS_REL"], drop=False)
+        df = df.set_index(["ID", "LOAD_CASE", "POS_REL"], drop=False)
 
         # merge data
         if self._data.empty:
@@ -254,7 +254,7 @@ class BeamResult:
                     {
                         "LOAD_CASE": load_case,
                         "GROUP": 0,
-                        "ELEM_ID": beam_res.m_nr,
+                        "ID": beam_res.m_nr,
                         "POS": beam_res.m_x,
                         "POS_REL": beam_res.m_x,
                         "N": beam_res.m_n,

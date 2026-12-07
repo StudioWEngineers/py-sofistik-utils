@@ -18,7 +18,7 @@ VERSION = environ.get("SOFISTIK_VERSION")
 _COLUMNS = [
     "LOAD_CASE",
     "GROUP",
-    "ELEM_ID",
+    "ID",
     "P",
     "PT",
     "PTX",
@@ -90,7 +90,7 @@ class SOFiSTiKCDBReaderSpringResultTestSuite(TestCase):
         data = DataFrame(
             _DATA,
             columns=_COLUMNS
-        ).set_index(["ELEM_ID", "LOAD_CASE"], drop=False)
+        ).set_index(["ID", "LOAD_CASE"], drop=False)
 
         # NOTE:
         # Float values loaded from the CDB contain inherent numerical noise.

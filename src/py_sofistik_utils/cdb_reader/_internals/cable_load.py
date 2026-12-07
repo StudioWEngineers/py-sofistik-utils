@@ -22,12 +22,12 @@ class CableLoad:
 
         * ``LOAD_CASE`` load case number
         * ``GROUP`` element group
-        * ``ELEM_ID`` element number
+        * ``ID`` element number
         * ``TYPE`` load type
         * ``PA``: load value at cable start point
         * ``PE``: load value at cable end point
 
-        The ``DataFrame`` uses a MultiIndex with levels ``ELEM_ID``,
+        The ``DataFrame`` uses a MultiIndex with levels ``ID``,
         ``LOAD_CASE`` and ``TYPE`` (in this specific order) to enable fast
         lookups via the `get` method. The index columns are not dropped from
         the ``DataFrame``.
@@ -71,7 +71,7 @@ class CableLoad:
             columns=[
                 "LOAD_CASE",
                 "GROUP",
-                "ELEM_ID",
+                "ID",
                 "TYPE",
                 "PA",
                 "PE"
@@ -211,8 +211,8 @@ class CableLoad:
         group_data = Groups(self._dll)
         group_data.load()
 
-        df = DataFrame(data).sort_values("ELEM_ID", kind="mergesort")
-        elem_ids = df["ELEM_ID"]
+        df = DataFrame(data).sort_values("ID", kind="mergesort")
+        elem_ids = df["ID"]
 
         for grp, grp_range in group_data.iterator("CABLE"):
             if grp_range.stop == 0:
@@ -223,7 +223,7 @@ class CableLoad:
             df.loc[df.index[left:right], "GROUP"] = grp
 
         # set indices for fast lookup
-        df = df.set_index(["ELEM_ID", "LOAD_CASE", "TYPE"], drop=False)
+        df = df.set_index(["ID", "LOAD_CASE", "TYPE"], drop=False)
 
         # merge data
         if self._data.empty:
@@ -277,12 +277,12 @@ class CableLoad:
 
             data.append(
                 {
-                    "LOAD_CASE":    load_case,
-                    "GROUP":        0,
-                    "ELEM_ID":      cabl.m_nr,
-                    "TYPE":         type_,
-                    "PA":           cabl.m_pa,
-                    "PE":           cabl.m_pe,
+                    "LOAD_CASE": load_case,
+                    "GROUP":     0,
+                    "ID":        cabl.m_nr,
+                    "TYPE":      type_,
+                    "PA":        cabl.m_pa,
+                    "PE":        cabl.m_pe,
                 }
             )
 

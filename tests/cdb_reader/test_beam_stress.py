@@ -18,7 +18,7 @@ VERSION = environ.get("SOFISTIK_VERSION")
 _COLUMNS = [
     "LOAD_CASE",
     "GROUP",
-    "ELEM_ID",
+    "ID",
     "POS",
     "POS_REL",
     "POINT",
@@ -136,7 +136,7 @@ class SOFiSTiKCDBReaderBeamStressTestSuite(TestCase):
         data = DataFrame(
             _DATA,
             columns=_COLUMNS
-        ).set_index(["ELEM_ID", "LOAD_CASE", "POS_REL", "POINT"], drop=False)
+        ).set_index(["ID", "LOAD_CASE", "POS_REL", "POINT"], drop=False)
         data.sort_index(inplace=True)
 
         # NOTE:

@@ -17,7 +17,7 @@ VERSION = environ.get("SOFISTIK_VERSION")
 
 _COLUMNS = [
     "GROUP",
-    "ELEM_ID",
+    "ID",
     "N1",
     "N2",
     "LENGTH",
@@ -101,7 +101,7 @@ class SOFiSTiKCDBReaderBeamDataTestSuite(TestCase):
         data = DataFrame(
             _DATA,
             columns=_COLUMNS
-        ).set_index(["ELEM_ID"], drop=False)
+        ).set_index(["ID"], drop=False)
 
         # NOTE:
         # Float values loaded from the CDB contain inherent numerical noise.

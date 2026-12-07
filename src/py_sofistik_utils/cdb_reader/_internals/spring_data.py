@@ -21,7 +21,7 @@ class SpringData:
         following columns:
 
         * ``GROUP`` element group
-        * ``ELEM_ID`` element number
+        * ``ID`` element number
         * ``N1`` id of the first node
         * ``N2``: id of the second node
         * ``CP``: axial stiffness
@@ -31,7 +31,7 @@ class SpringData:
         * ``DY``: normal direction, Y-component
         * ``DZ``: normal direction, Z-component
 
-        The ``DataFrame`` uses a MultiIndex with level ``ELEM_ID`` to enable
+        The ``DataFrame`` uses a MultiIndex with level ``ID`` to enable
         fast lookups via the `get` method. The index column is not dropped from
         the ``DataFrame``.
 
@@ -62,7 +62,7 @@ class SpringData:
         self._data = DataFrame(
             columns=[
                 "GROUP",
-                "ELEM_ID",
+                "ID",
                 "N1",
                 "N2",
                 "CP",
@@ -197,16 +197,16 @@ class SpringData:
 
                 data.append(
                     {
-                        "GROUP":    0,
-                        "ELEM_ID":  spring.m_nr,
-                        "N1":       spring.m_node[0],
-                        "N2":       spring.m_node[1],
-                        "CP":       spring.m_cp,
-                        "CT":       spring.m_cq,
-                        "CM":       spring.m_cm,
-                        "DX":       spring.m_t[0],
-                        "DY":       spring.m_t[1],
-                        "DZ":       spring.m_t[2]
+                        "GROUP": 0,
+                        "ID":    spring.m_nr,
+                        "N1":    spring.m_node[0],
+                        "N2":    spring.m_node[1],
+                        "CP":    spring.m_cp,
+                        "CT":    spring.m_cq,
+                        "CM":    spring.m_cm,
+                        "DX":    spring.m_t[0],
+                        "DY":    spring.m_t[1],
+                        "DZ":    spring.m_t[2]
                     }
                 )
 
@@ -214,8 +214,8 @@ class SpringData:
             group_data = Groups(self._dll)
             group_data.load()
 
-            temp_df = DataFrame(data).sort_values("ELEM_ID", kind="mergesort")
-            elem_ids = temp_df["ELEM_ID"]
+            temp_df = DataFrame(data).sort_values("ID", kind="mergesort")
+            elem_ids = temp_df["ID"]
 
             for grp, grp_range in group_data.iterator("SPRING"):
                 if grp_range.stop == 0:
@@ -226,4 +226,4 @@ class SpringData:
                 temp_df.loc[temp_df.index[left:right], "GROUP"] = grp
 
             # set indices for fast lookup and merge data
-            self._data = temp_df.set_index(["ELEM_ID"], drop=False)
+            self._data = temp_df.set_index(["ID"], drop=False)

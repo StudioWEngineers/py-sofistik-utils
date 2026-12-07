@@ -18,7 +18,7 @@ VERSION = environ.get("SOFISTIK_VERSION")
 _COLUMNS = [
     "LOAD_CASE",
     "GROUP",
-    "ELEM_ID",
+    "ID",
     "AXIAL_FORCE",
     "AXIAL_DISPLACEMENT"
 ]
@@ -50,7 +50,7 @@ class SOFiSTiKCDBReaderTrussResultTestSuite(TestCase):
     def test_data(self) -> None:
         data = (
             DataFrame(_DATA, columns=_COLUMNS)
-            .set_index(["ELEM_ID", "LOAD_CASE"], drop=False)
+            .set_index(["ID", "LOAD_CASE"], drop=False)
         )
         assert_frame_equal(data, self.cdb.trusses.results.get_data(), rtol=1E-10)
 

@@ -37,7 +37,7 @@ class SOFiSTiKCDBReaderSpringDataTestSuite(TestCase):
         data = DataFrame(
             {
                 "GROUP": [10, 20],
-                "ELEM_ID": [1001, 2020],
+                "ID": [1001, 2020],
                 "N1": [1, 2],
                 "N2": [2, 0],
                 "CP": [1.0, 0.0],
@@ -47,7 +47,7 @@ class SOFiSTiKCDBReaderSpringDataTestSuite(TestCase):
                 "DY": [0.0, 0.30000001192092896],
                 "DZ": [-0.09950372576713562, 1.0]
             }
-        ).set_index("ELEM_ID", drop=False)
+        ).set_index("ID", drop=False)
 
         # NOTE:
         # Float values loaded from the CDB contain inherent numerical noise.

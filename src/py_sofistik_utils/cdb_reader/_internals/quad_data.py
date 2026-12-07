@@ -21,7 +21,7 @@ class QuadData:
         following columns:
 
         * ``GROUP`` element group
-        * ``ELEM_ID`` element number
+        * ``ID`` element number
         * ``N1`` id of the first node
         * ``N2``: id of the second node
         * ``N3``: id of the second node
@@ -29,7 +29,7 @@ class QuadData:
         * ``MNO``: material number
         * ``NRA``: type of element
 
-        The ``DataFrame`` uses a MultiIndex with level ``ELEM_ID`` to enable
+        The ``DataFrame`` uses a MultiIndex with level ``ID`` to enable
         fast lookups via the `get` method. The index column is not dropped from
         the ``DataFrame``.
 
@@ -55,7 +55,7 @@ class QuadData:
         self._data = DataFrame(
             columns=[
                 "GROUP",
-                "ELEM_ID",
+                "ID",
                 "N1",
                 "N2",
                 "N3",
@@ -159,19 +159,19 @@ class QuadData:
 
                 data.append(
                     {
-                        "GROUP":    0,
-                        "ELEM_ID":  quad.m_nr,
-                        "N1":       quad.m_node[0],
-                        "N2":       quad.m_node[1],
-                        "N3":       quad.m_node[2],
-                        "N4":       quad.m_node[3],
-                        "MNO":      quad.m_mat,
-                        "NRA":      quad.m_nra
+                        "GROUP": 0,
+                        "ID":    quad.m_nr,
+                        "N1":    quad.m_node[0],
+                        "N2":    quad.m_node[1],
+                        "N3":    quad.m_node[2],
+                        "N4":    quad.m_node[3],
+                        "MNO":   quad.m_mat,
+                        "NRA":   quad.m_nra
                     }
                 )
 
-            df = DataFrame(data).sort_values("ELEM_ID", kind="mergesort")
-            elem_ids = df["ELEM_ID"]
+            df = DataFrame(data).sort_values("ID", kind="mergesort")
+            elem_ids = df["ID"]
 
             # assigning groups
             group_data = Groups(self._dll)
@@ -185,4 +185,4 @@ class QuadData:
                 df.loc[df.index[left:right], "GROUP"] = grp
 
             # set indices for fast lookup and merge data
-            self._data = df.set_index(["ELEM_ID"], drop=False)
+            self._data = df.set_index(["ID"], drop=False)

@@ -22,7 +22,7 @@ class SpringResult:
 
         * ``LOAD_CASE`` load case number
         * ``GROUP`` element group
-        * ``ELEM_ID`` element number
+        * ``ID`` element number
         * ``P`` axial force
         * ``PT``: transversal force
         * ``PTX``: transversal force in global X-direction
@@ -36,7 +36,7 @@ class SpringResult:
         * ``VTZ``: transversal displacement in global Z-direction
         * ``PHI``: axial rotation
 
-        The ``DataFrame`` uses a MultiIndex with levels ``ELEM_ID`` and
+        The ``DataFrame`` uses a MultiIndex with levels ``ID`` and
         ``LOAD_CASE`` (in this specific order) to enable fast lookups via the
         `get` method. The index columns are not dropped from the ``DataFrame``.
 
@@ -56,7 +56,7 @@ class SpringResult:
             columns=[
                 "LOAD_CASE",
                 "GROUP",
-                "ELEM_ID",
+                "ID",
                 "P",
                 "PT",
                 "PTX",
@@ -189,8 +189,8 @@ class SpringResult:
         group_data = Groups(self._dll)
         group_data.load()
 
-        temp_df = DataFrame(temp_list).sort_values("ELEM_ID", kind="mergesort")
-        elem_ids = temp_df["ELEM_ID"]
+        temp_df = DataFrame(temp_list).sort_values("ID", kind="mergesort")
+        elem_ids = temp_df["ID"]
 
         for grp, grp_range in group_data.iterator("SPRING"):
             if grp_range.stop == 0:
@@ -201,7 +201,7 @@ class SpringResult:
             temp_df.loc[temp_df.index[left:right], "GROUP"] = grp
 
         # set indices for fast lookup
-        temp_df = temp_df.set_index(["ELEM_ID", "LOAD_CASE"], drop=False)
+        temp_df = temp_df.set_index(["ID", "LOAD_CASE"], drop=False)
 
         # merge data
         if self._data.empty:
@@ -249,7 +249,7 @@ class SpringResult:
                     {
                         "LOAD_CASE": load_case,
                         "GROUP": 0,
-                        "ELEM_ID": spri_res.m_nr,
+                        "ID": spri_res.m_nr,
                         "P": spri_res.m_p,
                         "PT": spri_res.m_pt,
                         "PTX": spri_res.m_ptx,

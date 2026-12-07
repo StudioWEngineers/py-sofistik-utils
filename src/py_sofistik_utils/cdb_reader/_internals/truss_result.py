@@ -22,11 +22,11 @@ class TrussResult:
 
         * ``LOAD_CASE`` load case number
         * ``GROUP`` element group
-        * ``ELEM_ID`` element number
+        * ``ID`` element number
         * ``AXIAL_FORCE`` axial force
         * ``AXIAL_DISPLACEMENT``: axial displacement
 
-        The ``DataFrame`` uses a MultiIndex with levels ``ELEM_ID`` and
+        The ``DataFrame`` uses a MultiIndex with levels ``ID`` and
         ``LOAD_CASE`` (in this specific order) to enable fast lookups via the
         `get` method. The index columns are not dropped from the ``DataFrame``.
 
@@ -46,7 +46,7 @@ class TrussResult:
             columns=[
                 "LOAD_CASE",
                 "GROUP",
-                "ELEM_ID",
+                "ID",
                 "AXIAL_FORCE",
                 "AXIAL_DISPLACEMENT"
             ]
@@ -158,8 +158,8 @@ class TrussResult:
         group_data = Groups(self._dll)
         group_data.load()
 
-        temp_df = DataFrame(temp_list).sort_values("ELEM_ID", kind="mergesort")
-        elem_ids = temp_df["ELEM_ID"]
+        temp_df = DataFrame(temp_list).sort_values("ID", kind="mergesort")
+        elem_ids = temp_df["ID"]
 
         for grp, grp_range in group_data.iterator("TRUSS"):
             if grp_range.stop == 0:
@@ -170,7 +170,7 @@ class TrussResult:
             temp_df.loc[temp_df.index[left:right], "GROUP"] = grp
 
         # set indices for fast lookup
-        temp_df = temp_df.set_index(["ELEM_ID", "LOAD_CASE"], drop=False)
+        temp_df = temp_df.set_index(["ID", "LOAD_CASE"], drop=False)
 
         # merge data
         if self._data.empty:
@@ -211,11 +211,11 @@ class TrussResult:
             if trus.m_nr > 0:
                 data.append(
                     {
-                        "LOAD_CASE":    load_case,
-                        "GROUP":        0,
-                        "ELEM_ID":      trus.m_nr,
-                        "AXIAL_FORCE":  trus.m_n,
-                        "AXIAL_DISPLACEMENT":   trus.m_v
+                        "LOAD_CASE":          load_case,
+                        "GROUP":              0,
+                        "ID":                 trus.m_nr,
+                        "AXIAL_FORCE":        trus.m_n,
+                        "AXIAL_DISPLACEMENT": trus.m_v
                     }
                 )
 

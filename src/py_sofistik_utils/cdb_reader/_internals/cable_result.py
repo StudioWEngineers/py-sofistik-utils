@@ -22,7 +22,7 @@ class CableResult:
 
         * ``LOAD_CASE`` load case number
         * ``GROUP`` element group
-        * ``ELEM_ID`` element number
+        * ``ID`` element number
         * ``AXIAL_FORCE`` axial force [kN]
         * ``AVG_AXIAL_FORCE``: average axial force [kN]
         * ``AXIAL_DISPLACEMENT``: axial displacement [m]
@@ -30,7 +30,7 @@ class CableResult:
         * ``TOTAL_STRAIN``: total strain [-]
         * ``EFFECTIVE_STIFFNESS``: effective stiffness [kN/m]
 
-        The ``DataFrame`` uses a MultiIndex with levels ``ELEM_ID`` and
+        The ``DataFrame`` uses a MultiIndex with levels ``ID`` and
         ``LOAD_CASE`` (in this specific order) to enable fast lookups via the
         `get` method. The index columns are not dropped from the ``DataFrame``.
 
@@ -52,7 +52,7 @@ class CableResult:
             columns=[
                 "LOAD_CASE",
                 "GROUP",
-                "ELEM_ID",
+                "ID",
                 "AXIAL_FORCE",
                 "AVG_AXIAL_FORCE",
                 "AXIAL_DISPLACEMENT",
@@ -173,8 +173,8 @@ class CableResult:
         group_data = Groups(self._dll)
         group_data.load()
 
-        df = DataFrame(data).sort_values("ELEM_ID", kind="mergesort")
-        elem_ids = df["ELEM_ID"]
+        df = DataFrame(data).sort_values("ID", kind="mergesort")
+        elem_ids = df["ID"]
 
         for grp, grp_range in group_data.iterator("CABLE"):
             if grp_range.stop == 0:
@@ -185,7 +185,7 @@ class CableResult:
             df.loc[df.index[left:right], "GROUP"] = grp
 
         # set indices for fast lookup
-        df = df.set_index(["ELEM_ID", "LOAD_CASE"], drop=False)
+        df = df.set_index(["ID", "LOAD_CASE"], drop=False)
 
         # merge data
         if self._data.empty:
@@ -233,7 +233,7 @@ class CableResult:
                     {
                         "LOAD_CASE": load_case,
                         "GROUP": 0,
-                        "ELEM_ID": cable_res.m_nr,
+                        "ID": cable_res.m_nr,
                         "AXIAL_FORCE": cable_res.m_n,
                         "AVG_AXIAL_FORCE": cable_res.m_n_m,
                         "AXIAL_DISPLACEMENT": cable_res.m_v,

@@ -21,13 +21,13 @@ class CableData:
         following columns:
 
         * ``GROUP`` element group
-        * ``ELEM_ID`` element number
+        * ``ID`` element number
         * ``N1`` id of the first node
         * ``N2``: id of the second node
         * ``L0``: initial length [m]
         * ``PROPERTY``: property number (cross-section)
 
-        The ``DataFrame`` uses a MultiIndex with level ``ELEM_ID`` to enable
+        The ``DataFrame`` uses a MultiIndex with level ``ID`` to enable
         fast lookups via the `get` method. The index column is not dropped from
         the ``DataFrame``.
 
@@ -52,7 +52,7 @@ class CableData:
         self._data = DataFrame(
             columns=[
                 "GROUP",
-                "ELEM_ID",
+                "ID",
                 "N1",
                 "N2",
                 "L0",
@@ -154,7 +154,7 @@ class CableData:
                 data.append(
                     {
                         "GROUP":    0,
-                        "ELEM_ID":  cabl.m_nr,
+                        "ID":       cabl.m_nr,
                         "N1":       cabl.m_node[0],
                         "N2":       cabl.m_node[1],
                         "L0":       cabl.m_dl,
@@ -166,8 +166,8 @@ class CableData:
             group_data = Groups(self._dll)
             group_data.load()
 
-            df = DataFrame(data).sort_values("ELEM_ID", kind="mergesort")
-            elem_ids = df["ELEM_ID"]
+            df = DataFrame(data).sort_values("ID", kind="mergesort")
+            elem_ids = df["ID"]
 
             for grp, grp_range in group_data.iterator("CABLE"):
                 if grp_range.stop == 0:
@@ -178,4 +178,4 @@ class CableData:
                 df.loc[df.index[left:right], "GROUP"] = grp
 
             # set indices for fast lookup and merge data
-            self._data = df.set_index(["ELEM_ID"], drop=False)
+            self._data = df.set_index(["ID"], drop=False)
