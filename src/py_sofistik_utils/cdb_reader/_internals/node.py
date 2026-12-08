@@ -62,8 +62,9 @@ class Node:
         if self._data.empty:
             self._data = coord
         else:
-            self._data = concat([self._data, coord], ignore_index=True)
-            self._data.sort_index()
+            self._data = concat(
+                [self._data, coord], ignore_index=True
+            ).sort_index()
 
     def clear(self, load_case: int) -> None:
         """Clear the results for the given ``load case``.

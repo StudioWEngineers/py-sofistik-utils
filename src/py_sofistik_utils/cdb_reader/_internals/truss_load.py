@@ -198,8 +198,7 @@ class TrussLoad:
         if self._data.empty:
             self._data = temp_df
         else:
-            self._data = concat([self._data, temp_df])
-            self._data.sort_index()
+            self._data = concat([self._data, temp_df]).sort_index()
         self._loaded_lc.update(load_cases)
 
     def set_echo_level(self, echo_level: int) -> None:
